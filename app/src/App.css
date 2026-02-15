@@ -1,0 +1,376 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  background: linear-gradient(145deg, #1a1b2e 0%, #16213e 50%, #0f3460 100%);
+  color: #e8e8e8;
+  font-family: 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;
+}
+
+.app.shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  min-height: 100vh;
+}
+
+.app h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  color: #a0aec0;
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.category h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: #cbd5e0;
+}
+
+.set-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.set-btn {
+  padding: 0.5rem 1rem;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 8px;
+  border: 1px solid #4a5568;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.set-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #718096;
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.back-btn {
+  padding: 0.5rem 0.75rem;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 8px;
+  border: 1px solid #4a5568;
+  background: rgba(255, 255, 255, 0.06);
+  color: #a0aec0;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.progress {
+  font-size: 0.9rem;
+  color: #718096;
+}
+
+.question-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.question-text {
+  margin-bottom: 1rem;
+}
+
+.question-text p {
+  margin: 0 0 0.5em;
+  line-height: 1.65;
+}
+
+.question-text p:last-child {
+  margin-bottom: 0;
+}
+
+.question-images {
+  margin: 1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.question-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.choices {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.choice-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  min-height: 48px;
+  border-radius: 8px;
+  border: 1px solid #4a5568;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 0.95rem;
+  text-align: left;
+  line-height: 1.5;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.choice-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #718096;
+}
+
+.choice-btn.selected {
+  background: rgba(99, 179, 237, 0.2);
+  border-color: #63b3ed;
+}
+
+.choice-btn.correct {
+  background: rgba(72, 187, 120, 0.25);
+  border-color: #48bb78;
+}
+
+.choice-btn.wrong {
+  background: rgba(245, 101, 101, 0.2);
+  border-color: #f56565;
+}
+
+.answer-message {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.answer-message.correct {
+  background: rgba(72, 187, 120, 0.2);
+  color: #68d391;
+}
+
+.answer-message.wrong {
+  background: rgba(245, 101, 101, 0.2);
+  color: #fc8181;
+}
+
+.record-inline {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  color: #718096;
+}
+
+.submit-btn {
+  background: rgba(99, 179, 237, 0.2);
+  border-color: #63b3ed;
+  color: #63b3ed;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: rgba(99, 179, 237, 0.3);
+}
+
+.result-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.result-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+}
+
+.result-line {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.result-total {
+  margin: 1.25rem 0 1.5rem;
+  color: #a0aec0;
+}
+
+.result-back {
+  margin-top: 0.5rem;
+}
+
+.choice-mark {
+  flex-shrink: 0;
+  color: #63b3ed;
+  font-weight: 600;
+}
+
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-btn {
+  padding: 0.6rem 1.25rem;
+  min-height: 48px;
+  min-width: 44px;
+  border-radius: 8px;
+  border: 1px solid #4a5568;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #718096;
+}
+
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ========== スマホ・タブレット最適化 ========== */
+@media (max-width: 600px) {
+  .app.shell {
+    padding: 1rem;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .app h1 {
+    font-size: 1.5rem;
+  }
+
+  .quiz-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .progress {
+    width: 100%;
+    order: 3;
+    font-size: 0.85rem;
+  }
+
+  .record-inline {
+    display: block;
+    margin-left: 0;
+    margin-top: 0.25rem;
+  }
+
+  .question-card {
+    padding: 1rem 1.1rem;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+  }
+
+  .question-text p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .choice-btn {
+    padding: 0.85rem 1rem;
+    min-height: 52px;
+    font-size: 0.9rem;
+  }
+
+  .choices {
+    gap: 0.6rem;
+  }
+
+  .quiz-nav {
+    gap: 0.75rem;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .nav-btn {
+    flex: 1;
+    min-height: 52px;
+    font-size: 1rem;
+  }
+
+  .result-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .result-card h2 {
+    font-size: 1.25rem;
+  }
+
+  .result-back {
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .app.shell {
+    padding: 0.75rem;
+  }
+
+  .set-buttons {
+    gap: 0.4rem;
+  }
+
+  .set-btn {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+}
